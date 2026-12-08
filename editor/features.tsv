@@ -1,0 +1,150 @@
+1	Terrain	Heightmap sculpting (raise, lower, smooth, flatten)	Done	Raise, Lower, Smooth and Flatten brushes with radius, strength and falloff. The game stores each corner's height as one of 256 table steps, so heights snap to those steps.
+2	Terrain	Cliff and terrace generation	Partly	The Terrace tool steps ground into plateaus and the Mesa stamp raises cliffs. There is no automatic cliff generator.
+3	Terrain	Hydraulic and thermal erosion simulation	Partly	A thermal erosion brush, and an Erode button per landblock, slide steep ground downhill. There is no hydraulic (water flow) simulation.
+4	Terrain	Multi-layer terrain material painting	Mapped	The game gives each terrain corner one ground type (27 of them), a road bit and a scenery slot, not stacked layers. Paint, Road and Scene slot tools set exactly those, and the view blends them with the game's own corner, side and road masks.
+5	Terrain	Slope and height auto-texturing rules	Done	Auto texture, at the cursor or over a landblock: steep ground becomes rock, high flat ground snow, low ground sand, the rest a mix of grasses by noise. The view shows the result with the real ground textures.
+6	Terrain	Terrain hole / cave carving	Not applicable	cell.dat terrain has no hole mask. Caves and dungeons are separate interior cells that this editor does not author.
+7	Terrain	Terrain tessellation and level-of-detail (LOD) controls	Partly	Ground within a set distance is drawn with every texture and blend, farther land at a quarter of the detail in the textures' average color, and a view mode colors the two. The game's own detail levels are fixed and not editable.
+8	Terrain	Foliage and grass instancing brushes	Mapped	The game grows trees, rocks and plants itself from each corner's scenery slot, using a fixed pseudo-random recipe. WorldCraft2 runs that same recipe so you see the same forest, and the Scene slot tool changes it. The Scatter brush places real objects on top.
+9	Terrain	Wind sway parameters for foliage	Not applicable	The 1999 renderer has no wind.
+10	Terrain	Procedural tree and rock placement rules	Partly	Scatter and Spline place from a palette of assets with density, turn and size jitter and slope alignment. There is no rule graph.
+11	Terrain	Biome painting and blending	Partly	Soft-edged ground painting and Auto texture blend ground types. There are no named biome presets.
+12	Terrain	Water plane and river spline placement	Partly	Water is a ground type (WaterRunning, WaterShallowSea, WaterDeepSea and so on), painted with the Paint tool. There is no river spline tool.
+13	Terrain	Shoreline foam and depth-based shader controls	Not applicable	No shoreline shader exists in the 1999 game.
+14	Terrain	Sub-surface and underwater fog zones	Not applicable	Fog is global and set per weather keyframe. There are no underwater zones.
+15	Terrain	Decal projection onto terrain and meshes	Not applicable	The game has no decal system.
+16	Terrain	Terrain stamps and height brushes	Done	Seven stamps (hill, crater, mesa, ridge, dunes, volcano, pit) with radius and height, plus the height brushes.
+17	Terrain	World partition / grid streaming tiles	Mapped	The world already is a 255 x 255 grid of landblocks that the client streams. The editor shows the grid and works per landblock. There is nothing to configure.
+18	Terrain	Terrain collision mesh generation	Not applicable	The game derives ground collision from the terrain itself. There is no separate mesh to generate.
+19	Terrain	Heightmap import and export (RAW, PNG, EXR)	Partly	RAW 16-bit export and import, PNG 16-bit export, and BMP import. There is no EXR.
+20	Terrain	Vertex color painting on meshes and terrain	Not applicable	The game has no vertex colors. The color of the land comes from the ground type.
+21	Terrain	Rock cluster scattering with random scale/rotation	Done	The Scatter brush places clusters with random turn and size from the palette, and avoids overlapping.
+22	Terrain	Path and road flattening along splines	Done	The Spline tool in Road mode flattens the land along the path and paints the road bit across the width, with a smooth edge.
+23	Terrain	Snow, moss, or sand accumulation by normal angle	Done	Auto texture picks snow by height on flat ground, sand at low ground, rock by steepness, lush grass by noise.
+24	Terrain	Terrain hole masks for tunnels and basements	Not applicable	Same as 6: terrain has no hole mask in the 1999 data.
+25	Terrain	Minimap and top-down height preview	Done	A world map with hillshading you can click to fly anywhere, a minimap in the viewport, a height shading mode, and map and heightmap export.
+26	Props	Snap-to-grid with customizable increments	Done	Grid snapping with any step (default 2 m) for moves, a turn step and a scale step.
+27	Props	Snap-to-surface and normal alignment	Done	Snap to the ground while moving, Drop to ground, and Follow the slope to tilt objects to the land.
+28	Props	Snap-to-socket / modular connector snapping	Partly	Socket snapping pulls a moved object onto the origin, top or corner of a nearby object (within 3 m). There are no authored connector points.
+29	Props	Transform gizmos (translate, rotate, scale)	Done	Move, Rotate and Scale gizmos with axis and plane handles. The game does not store a scale for placed objects, so scale is a preview and is flagged when exporting.
+30	Props	Local, world, and parent coordinate spaces	Done	World, Local and Parent spaces (Parent uses the linked parent object).
+31	Props	Pivot point editing and temporary pivot placement	Partly	Pivot at the center of the selection, the first object, or the 3D cursor. A pivot cannot be dragged freely.
+32	Props	Random scale, rotation, and yaw jitter on placement	Done	Turn jitter and size jitter when placing or scattering, and a Jitter command for position, turn and size of a selection.
+33	Props	Brush-based prop scattering	Done	The Scatter brush, with palette, density, radius and jitter.
+34	Props	Spline-based repeating meshes (fences, walls, rails)	Done	The Spline tool repeats the chosen asset (or the palette) along a path at a set spacing, turned to follow it.
+35	Props	Procedural building or wall generators	Partly	Duplicate along a line, grid or circle, and Spline walls build rings and fences from existing pieces. A real building has interior cells that this editor cannot author.
+36	Props	Prefab / blueprint nesting and overrides	Partly	Save the selection as a prefab file and place it anywhere. There is no nesting or per-instance override.
+37	Props	Layer and outliner hierarchy grouping	Done	Layers (show, lock, color, select) and an Outliner with search, and groups.
+38	Props	Selection filters by type, tag, or material	Partly	Filter by kind and layer, and search by name or tag. There is no material filter.
+39	Props	Box, lasso, and paint selection tools	Done	Box select, Alt-lasso, and a paint-select brush, with Shift to add and Ctrl to toggle.
+40	Props	Group, lock, hide, and isolate object states	Done	Group, Ungroup, Lock, Unlock, Hide, Isolate and Show all.
+41	Props	Duplicate along line, grid, or circle	Done	Duplicate along a line (east or north), a grid, or a circle.
+42	Props	Mirror and symmetry placement tools	Partly	Mirror the selection east-west or north-south across its pivot. There is no live symmetry mode.
+43	Props	Drop-to-floor / ground alignment shortcut	Done	Drop to ground (End).
+44	Props	Collision hull and convex decomposition setup	Not applicable	Collision comes from the model in portal.dat and cannot be edited. The View tab can draw each model's bounding box.
+45	Props	Per-instance material or tint overrides	Not applicable	A placement record holds a model, a position and a turn only. There are no material or tint fields.
+46	Props	Custom asset metadata and tags	Partly	Any object can carry a tag, which is searchable and saved in the project. Tags are exported only for markers (in markers.csv).
+47	Props	Asset browser with search, filters, and thumbnails	Done	Browse the models used in the world, the server's object classes (with live 3D thumbnails) and prefabs, with search.
+48	Props	Drag-and-drop asset instantiation from browser	Done	Drag a model or class from the Assets list into the viewport to place it.
+49	Props	Replace selected actors with another asset	Done	Replace selection swaps the model or class of the selected objects.
+50	Props	Batch transform and property editing	Done	Edit position, turn, scale, layer and tag of a whole selection at once, and move, drop, jitter or snap it together.
+51	Lighting	Directional sun/moon light with time-of-day angle control	Done	The Sky tab edits the sun's heading, height and strength for each keyframe of a weather, and a time-of-day slider moves the sun in the viewport. The game has no moon light.
+52	Lighting	Sky atmosphere and volumetric cloud layers	Not applicable	The sky is a painted dome chosen by the weather. The viewport shows an approximation from the keyframe colors.
+53	Lighting	Exponential height fog and volumetric fog boxes	Mapped	The game has linear fog with a start, an end and a color per keyframe. All three are editable and shown in the viewport.
+54	Lighting	Point, spot, and rect area lights	Not applicable	The 1999 game has no placeable lights.
+55	Lighting	IES light profile assignment	Not applicable	No IES profiles in the 1999 game.
+56	Lighting	Shadow bias, penumbra, and cascade distance tuning	Not applicable	No shadow settings exist in the game.
+57	Lighting	Baked lightmap generation and texel density view	Not applicable	The game has no lightmaps.
+58	Lighting	Real-time global illumination (GI) settings	Not applicable	The game has no global illumination.
+59	Lighting	Reflection capture probes (box and sphere)	Not applicable	The game has no reflection probes.
+60	Lighting	Lightmap importance volumes	Not applicable	The game has no lightmaps, so no importance volumes.
+61	Lighting	Post-process volumes (bloom, color grading, vignette)	Not applicable	The game has no post-processing. Graphics add-ons can do it outside the game files.
+62	Lighting	Exposure compensation and auto-exposure bounds	Partly	An exposure slider brightens the editor viewport only. It is not saved or exported.
+63	Lighting	Depth of field focal distance and aperture controls	Not applicable	No depth of field in the game.
+64	Lighting	Motion blur and chromatic aberration toggles	Not applicable	No motion blur or chromatic aberration in the game.
+65	Lighting	Lookup table (LUT) color grading assignment	Not applicable	No color grading LUTs in the game.
+66	Lighting	Emissive material bloom and lighting contribution	Not applicable	The game has no bloom.
+67	Lighting	Daylight cycle keyframing or curve editing	Done	Edit the game's own day keyframes (start time, sun, ambient, fog, colors), scrub the time, or run the day. Exporting writes them into a copy of portal.dat.
+68	Lighting	Weather presets (rain, fog, storm, clear)	Done	The region's 11 weather groups are selectable and every keyframe of each is editable.
+69	Lighting	Wind direction and gust strength zones	Not applicable	No wind in the game.
+70	Lighting	Light channel / layer masking per object	Not applicable	No light channels in the game.
+71	Lighting	Static vs. stationary vs. movable light mobility	Not applicable	No light mobility in the game.
+72	Lighting	Shadow-casting toggles per mesh or light	Not applicable	No shadows are cast by placed objects in the game.
+73	Lighting	Ambient occlusion intensity and radius controls	Not applicable	No ambient occlusion in the game.
+74	Lighting	Lens flare and god-ray parameters	Not applicable	No lens flare or god rays in the game.
+75	Lighting	Lighting build error and overlap diagnostics	Not applicable	There is no lighting build to diagnose.
+76	Gameplay	NavMesh generation and rebuilding	Not applicable	The 1999 game has no navigation mesh. Creatures move over the terrain and cells directly.
+77	Gameplay	NavMesh modifier volumes (walkable, blocked, cost)	Annotation	An Obstacle marker volume can be placed and is exported to markers.csv. The game does nothing with it.
+78	Gameplay	NavLink / jump-down / ladder connection points	Not applicable	No navigation links exist in the game.
+79	Gameplay	AI patrol spline and waypoint paths	Annotation	Patrol point markers can be placed and are exported to markers.csv. The game has no patrol system to read them.
+80	Gameplay	Spawn points for players, enemies, and vehicles	Done	Creature spawns are drawn per 24 m cell from the server's own encounter table, and can be added, removed and exported as SQL. Player start and vehicles are not part of the world data.
+81	Gameplay	Trigger volumes (box, sphere, capsule, custom shape)	Annotation	Trigger volume markers (spheres) are exported to markers.csv. The game has no volume triggers.
+82	Gameplay	Level streaming volumes and load/unload triggers	Not applicable	The client already streams landblocks around the player. There are no streaming volumes.
+83	Gameplay	Audio volumes and reverb zone overrides	Annotation	Audio volume markers are exported to markers.csv. Real sound sources can be placed as server object classes.
+84	Gameplay	Sound emitter placement with attenuation falloff	Mapped	Sound emitters are server object classes that can be placed from the Classes list. Falloff is part of the class, not the placement.
+85	Gameplay	Interactive object states (doors, switches, levers)	Partly	Doors, switches and levers are server object classes that can be placed, moved and removed. Their states are server properties that this editor does not edit.
+86	Gameplay	Event / sequence timeline triggers in-world	Not applicable	The game has no in-world timelines.
+87	Gameplay	Checkpoint and respawn anchor placement	Mapped	Respawn anchors are lifestones, which are server object classes that can be placed from the Classes list.
+88	Gameplay	Loot / pickup spawner tables	Annotation	Loot spawner markers go to markers.csv. Real loot generators are server object classes that can be placed.
+89	Gameplay	Destructible prop fracture and health settings	Not applicable	The 1999 game has no destructible props.
+90	Gameplay	Physics constraint and motor placement	Not applicable	No physics constraints in the game.
+91	Gameplay	Gravity override volumes (zero-G, low-G, directional)	Annotation	Gravity volume markers are exported to markers.csv. The game does nothing with them.
+92	Gameplay	Kill / out-of-bounds volumes	Annotation	Kill volume markers are exported to markers.csv. The game does nothing with them.
+93	Gameplay	Camera rail and fixed-camera volume placement	Annotation	Camera rail points are exported to markers.csv. The game has no camera rails.
+94	Gameplay	Cutscene actor markers and camera anchors	Annotation	Cutscene markers are exported to markers.csv. The game has no cutscenes.
+95	Gameplay	Gameplay tag assignment on world entities	Partly	Any object can carry a tag. Tags are exported only for markers.
+96	Gameplay	Variable overrides per placed instance	Partly	Markers carry a radius and a tag. The game's placement records have no per-instance variables.
+97	Gameplay	Dependency graphs or node links between actors	Partly	Placed objects can be linked to a parent object (the server's real link table), edited in Props and exported as SQL. There is no node graph view.
+98	Gameplay	Quest / objective marker placement	Annotation	Quest marker pins are exported to markers.csv. The game has no quest markers in the world.
+99	Gameplay	Cover point and tactical vantage markers	Annotation	Cover point markers are exported to markers.csv. The game has no cover system.
+100	Gameplay	Dynamic obstacle carving in NavMesh	Not applicable	There is no navigation mesh to carve.
+101	Viewport	Free-fly WASD + mouse look camera	Done	Hold the right mouse button and use W A S D to fly, Q and E for down and up, Shift to go fast, and the wheel to change speed.
+102	Viewport	Orbit around selection (Alt + drag)	Done	Alt and left drag orbits around the point under the mouse.
+103	Viewport	Focus / frame selected object shortcut	Done	F frames the selection (or the point under the mouse).
+104	Viewport	Bookmarked camera viewpoints (Ctrl + number)	Done	Ctrl+1 to Ctrl+9 set a bookmark, Alt+1 to Alt+9 jump to it, or use the View tab.
+105	Viewport	Orthographic views (top, front, side, bottom)	Partly	Top, front and side views. There is no bottom view.
+106	Viewport	Multi-pane viewport layouts	Done	Four panes (perspective, top, front, side) with F4.
+107	Viewport	Camera field-of-view (FOV) and speed sliders	Done	Field of view and fly speed sliders in the View tab.
+108	Viewport	Wireframe, unlit, lit, and buffer visualization modes	Done	Lit, unlit, wireframe, and buffer views: height, ground type, slope, scenery slot, roads.
+109	Viewport	Collision, NavMesh, and bounds overlay toggles	Partly	Bounding box overlay only. The game has no navigation mesh and collision cannot be shown separately.
+110	Viewport	Light complexity and shader complexity heatmaps	Mapped	An object density per landblock heatmap stands in for complexity. The game has no shaders to measure.
+111	Viewport	Overdraw and quad-overdraw visualization modes	Done	An Overdraw view mode that adds up how many layers are drawn at each pixel.
+112	Viewport	LOD color-coding view mode	Done	A Detail levels mode that colors full and reduced detail landblocks.
+113	Viewport	Ruler / distance measurement tool	Done	The Ruler tool measures distance in meters, cells and landblocks, and the height difference.
+114	Viewport	Protractor / angle measurement tool	Done	The Angle tool measures the angle between three points.
+115	Viewport	Grid visibility and axis indicator toggles	Done	Landblock grid, cell grid and axis indicator toggles.
+116	Viewport	Safe-frame / aspect-ratio overlay guides	Done	Safe frames for 16:9, 4:3 (the game's), square and 21:9.
+117	Viewport	High-resolution screenshot capture	Done	F9 saves the view as a bitmap. The command line version WorldCraft2.exe --shot out.bmp 3840 2160 renders any size up to 4096.
+118	Viewport	Play-In-Editor (PIE) instant test launch	Partly	Play mode walks you over the terrain inside the editor with F5. It does not start the game.
+119	Viewport	Possess / eject camera during PIE testing	Partly	F5 or Esc ejects from Play mode back to the free camera.
+120	Viewport	Simulate physics / AI without player possession	Not applicable	The editor does not simulate physics or creatures. The game server does that.
+121	Viewport	Multiplayer client window spawning in PIE	Not applicable	Run the real game client against the LAN server to test multiplayer. The editor does not spawn clients.
+122	Viewport	Live property tweaking while running PIE	Partly	Edits stay live while walking in Play mode, but nothing in the editor reacts to objects (no collision with them).
+123	Viewport	Keep PIE actor changes option	Mapped	There is no separate play copy. Every edit is kept.
+124	Viewport	Frame rate, draw call, and memory HUD stats	Partly	Frames per second, render time, triangles, landblocks and objects drawn. There are no draw call or memory counters.
+125	Viewport	Console command bar inside the editor	Done	The console (`) runs every command, scripts, goto, set, find, bind and help.
+126	Workflow	Undo and redo history stack	Done	200 steps of undo and redo, with a clickable history. Sky edits are not part of undo.
+127	Workflow	Auto-save and crash recovery snapshots	Done	Autosave every few minutes and recovery after a crash, offered on the next start.
+128	Workflow	Source control integration (check-out, lock, diff, submit)	Partly	Projects are plain files, and Save a numbered version keeps a history in editor\out\versions. Use git on that folder for real source control.
+129	Workflow	Per-actor or per-layer file checkout (for multi-user editing)	Partly	Objects and whole layers can be locked. There is no multi-user checkout.
+130	Workflow	Level merge / conflict resolution tools	Partly	Merge another project in. Where both changed the same thing, the merged project wins and a count is reported.
+131	Workflow	World bounds and playable area limits	Done	The world is fixed at 255 x 255 landblocks. The check flags anything placed outside it.
+132	Workflow	Occlusion culling baking and visibility volumes	Not applicable	The game has no occlusion culling.
+133	Workflow	HLOD (Hierarchical Level of Detail) cluster generation	Not applicable	The game has no HLOD.
+134	Workflow	Instance merging / static batching tools	Partly	Remove duplicates deletes objects stacked at the same place. The game has no instancing.
+135	Workflow	Texture streaming pool size and budget checks	Not applicable	The game has no texture streaming pool.
+136	Workflow	Missing reference and broken link finder	Done	The check finds models that cannot be read, classes missing from the database, and links to parents that are gone.
+137	Workflow	Unused asset / orphaned actor detector	Partly	The check counts server classes that nothing places. It does not list unused models.
+138	Workflow	World validation / lint rules (naming, budgets, collisions)	Done	The check lists buried, floating, duplicate, out of range and scaled objects.
+139	Workflow	Scene / level template creation	Partly	Prefabs and console scripts stand in for templates. There are no level templates.
+140	Workflow	Sub-level / additive level loading	Partly	Layers can be shown and hidden like sub-levels. The game's world is one level.
+141	Workflow	Custom editor tool / brush scripting support	Partly	Console scripts (run name) and custom shortcuts. There is no brush scripting.
+142	Workflow	Python or editor utility script execution	Partly	Plain text scripts of console commands in editor\scripts. The editor is C, so there is no Python.
+143	Workflow	Hot-reload for scripts, shaders, and materials	Partly	Empty the model cache to re-read models. There are no shaders or materials to reload.
+144	Workflow	Minimap / world overview navigation widget	Done	The minimap in the corner of the viewport and the Map tab.
+145	Workflow	Comment / note pins placed directly in the world	Done	Comment pin markers can be placed anywhere, with names, shown in the viewport and exported to markers.csv.
+146	Workflow	Color-coded folder and actor labels	Done	Every layer has a color shown in the outliner and on markers.
+147	Workflow	Export / bake level to runtime package	Done	Export writes a modified cell.dat, portal.dat (if the sky changed), a SQL file for the server's database, markers.csv and a README, into editor\out\export without touching the game. Update game world applies it, with backups and a Restore.
+148	Workflow	Coordinate readout (X, Y, Z position, rotation, scale)	Done	Cursor position in meters, in game coordinates (like 42.1N, 33.6E), landblock and cell, plus the selection's position, turn and scale in Props.
+149	Workflow	Quick search / command palette for actions and actors	Done	F1 or Ctrl+P opens a palette of every action, and Find selects objects by name.
+150	Workflow	Customizable keyboard shortcuts and layout presets	Partly	Shortcuts can be changed with bind and are kept in editor\shortcuts.ini. Layouts are one pane or four panes.

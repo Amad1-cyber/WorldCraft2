@@ -1,0 +1,245 @@
+# The WorldCraft2 tutorial: about three minutes, narrated, with captions and highlights.
+# 1. powershell -ExecutionPolicy Bypass -File editor\make-voice.ps1      (speaks the "say" lines)
+# 2. WorldCraft2.exe --root <copy of the game> --world files --record editor\tutorial.rec tutorial.mp4
+# It runs in an offscreen window on a copy of the game and changes nothing there. signin.bmp, a picture of
+# the sign-in window, is optional.
+bitrate 900000
+cmd toggle grid
+cmd set draw 3200
+cmd goto 32560 34620
+cmd set speed 60
+move 528 330 0.1
+
+title WorldCraft2|The world editor for Asheron's Call 1
+say Welcome to WorldCraft 2, the world editor for Asheron's Call 1. In the next three minutes, you will learn how to look around the world, change it, and put your changes into the game.
+orbit 30 0 7
+listen 0.4
+title
+
+chapter 1.  Signing in
+picture signin.bmp
+say When WorldCraft starts, pick the game server world you want to work on, then sign in. An admin can update the game. A side editor can edit and save, and an admin applies the work.
+caption Choose a world, then your user name and password or PIN
+listen 0.6
+picture
+caption
+
+chapter 2.  The screen
+say The tools are on the left.
+mark 4 2 120 548 Tools
+listen 0.3
+say The tabs on the right hold the object list, the asset browser, the land and sky settings, and your world.
+mark 930 4 346 52 Tabs
+listen 0.3
+say The bar at the bottom shows your position, in meters and in game coordinates.
+mark 700 697 576 22 Where you are
+listen 0.5
+mark
+
+chapter 3.  Getting around
+say To fly, hold the right mouse button, and use the W, A, S and D keys. Q and E go down and up.
+caption Hold the right button + W A S D to fly, Q and E down and up
+move 560 300 0.8
+orbit -45 6 3
+fly 1 0 2
+listen 0.2
+say Roll the mouse wheel to zoom, and hold Alt while you drag, to turn around a point.
+caption Wheel zooms   Alt + drag orbits
+zoom 3 1.4
+zoom -2 1
+orbit 50 0 2.6
+listen 0.2
+say The small map in the corner shows the whole world. Open the Map tab and click anywhere to jump there.
+caption The Map tab: click anywhere to fly there
+mark 730 470 190 190 Minimap
+move 1173 42 0.9
+click
+wait 0.6
+mark
+move 1100 200 1
+click
+wait 1.2
+listen 0.4
+caption
+
+chapter 4.  Select and move
+cmd find 01000c1e
+key f
+cmd selectnone
+say Click anything to select it, and press F to look at it closely. Selected things show their names.
+caption Click to select, F to focus
+move 966 16 0.6
+click
+move 540 340 1
+click
+wait 1
+orbit 36 -4 3
+listen 0.4
+say To move something, choose the Move tool, or press W, and drag it across the ground.
+caption Move tool (W): drag it over the ground
+cmd selectnone
+cmd goto 32575 34640
+cmd put 32575 34640 0x020003e0
+key f
+move 93 40 0.8
+click
+mark 66 28 54 24 Move
+wait 0.6
+mark
+move 528 360 0.7
+drag 690 390 1.8
+listen 0.4
+say Control Z undoes any change. The Rotate tool turns things, and the End key drops them onto the ground.
+caption Ctrl+Z undo   E rotate   End drops to the ground
+wait 0.8
+key ctrl+z
+wait 0.8
+move 528 360 0.4
+click
+cmd rotate 60
+wait 0.6
+cmd rotate 60
+wait 0.6
+key end
+listen 0.5
+caption
+
+chapter 5.  Add things
+say To add things, open the Assets tab and pick a model, or a server object such as a chest or a townsperson. Click with the Place tool to put it down.
+caption Assets tab: pick something, then Place it
+move 1104 16 0.8
+click
+wait 0.4
+mark 934 119 334 329 Pick one
+move 1050 406 0.8
+click
+wait 0.8
+mark
+move 34 341 0.8
+click
+move 470 420 0.8
+click
+wait 0.5
+move 600 440 0.6
+click
+listen 0.4
+say The Scatter tool brushes in whole forests. Hold the mouse button and sweep across the land.
+caption Scatter: brush in a forest
+cmd selectnone
+cmd goto 32700 34520
+cmd set model 0x020002d9
+move 93 341 0.8
+click
+cmd set radius 45
+move 390 470 0.6
+drag 640 480 2.4
+orbit 30 0 2.4
+listen 0.4
+caption
+
+chapter 6.  Shape the land
+say The Raise, Lower, Smooth and Flatten brushes shape the ground. Hold the button where you want the land to change.
+caption Raise, Lower, Smooth, Flatten
+move 34 121 0.8
+click
+mark 6 108 118 84 Sculpt tools
+wait 0.6
+mark
+cmd set radius 80
+cmd set strength 14
+move 430 420 0.6
+press
+move 540 400 1.2
+move 480 380 1.0
+release
+move 34 150 0.7
+click
+move 480 390 0.6
+press
+move 540 400 1.2
+release
+listen 0.4
+say Stamp presses a whole hill, crater, or volcano into the world, in a single click.
+caption Stamp: a whole shape in one click
+move 93 208 0.8
+click
+cmd set radius 90
+move 640 440 0.8
+click
+wait 0.6
+orbit -30 0 2
+listen 0.4
+caption
+
+chapter 7.  Paint the ground
+say Open the Land tab to choose a ground type, from grass and sand to snow and water, then paint it onto the land. Roads, and the scenery that grows there, can be painted too.
+caption Land tab: choose a ground type and paint it
+move 1173 16 0.8
+click
+wait 0.5
+mark 934 236 334 208 Ground types
+wait 1.2
+mark
+cmd set type 15
+cmd tool paint
+cmd set radius 34
+move 470 380 0.7
+drag 600 370 1.6
+drag 500 420 1.4
+move 93 260 0.6
+click
+cmd set radius 12
+move 300 520 0.6
+drag 700 470 2
+listen 0.4
+caption
+
+chapter 8.  Sky and weather
+say The Sky tab holds the game's own day and weather. Drag the time of day to see sunrise and sunset, and edit the light and the fog of any moment of the day.
+caption Sky tab: time of day, weather, light and fog
+move 1241 16 0.8
+click
+wait 0.6
+mark 934 84 334 24 Time of day
+move 1030 96 0.8
+drag 1255 96 3
+mark
+wait 1
+listen 0.4
+cmd time 0.55
+caption
+
+chapter 9.  Save and update the game
+say Your edits stay in WorldCraft until you decide otherwise. Save your world with Control S. Export writes the changed game files, without touching the game.
+caption Ctrl+S saves your world. Export writes a copy.
+move 1035 42 0.8
+click
+wait 0.5
+mark 934 295 165 28 Save
+wait 3.4
+mark
+listen 0.4
+say Update Game World puts your changes into the game. It checks every record of the new files first, backs up the originals, and Restore takes it back.
+caption Update game world: checked, backed up, reversible
+mark 934 507 334 34 Update the game
+move 1100 524 1
+listen 0.8
+mark
+caption
+
+chapter 10.  Help
+say Press F1 to find any action by name. The Help tab lists what the editor can do. Before your first real update, try it with a small change.
+caption F1: search every action
+cmd palette
+wait 2.4
+cmd palette
+move 1241 42 0.8
+click
+listen 0.8
+caption
+chapter
+
+title Thank you for watching|github.com/Amad1-cyber/WorldCraft2    Created by A-Mad Studio / Othman Creativity
+say Thank you for watching. WorldCraft 2 was created by A-Mad Studio, Othman Creativity.
+orbit 20 0 4
+listen 1.5

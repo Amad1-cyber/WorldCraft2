@@ -1,0 +1,25 @@
+# built program and build files
+*.exe
+*.obj
+*.res
+*.pdb
+*.map
+editor/build/
+
+# WorldCraft2's own settings and output: sign-ins, world lists, your work
+editor/*.ini
+editor/*.dat
+editor/*.log
+editor/out/
+editor/backups/
+editor/prefabs/
+editor/scripts/
+editor/voice/
+voice/
+
+# game files and servers are yours, never part of this project
+compat-client/
+local-server/
+*.dat
+*.mp4
+*.zip
